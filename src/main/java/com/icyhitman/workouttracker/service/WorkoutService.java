@@ -42,7 +42,7 @@ public class WorkoutService {
 			List<ExerciseRequest> workoutRequestExercises = new ArrayList<>();
 			workoutRequest.setName(w.getName());
 			for(Exercise e : w.getExercises()) {
-				ExerciseRequest e1 = new ExerciseRequest(e.getName(),e.getSets(),e.getReps());
+				ExerciseRequest e1 = new ExerciseRequest((int)e.getId(),e.getName(),e.getSets(),e.getReps());
 				workoutRequestExercises.add(e1);
 			}
 			workoutRequest.setExercises(workoutRequestExercises);

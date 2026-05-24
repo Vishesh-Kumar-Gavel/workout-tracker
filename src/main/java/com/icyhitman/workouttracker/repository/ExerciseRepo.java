@@ -9,6 +9,8 @@ import com.icyhitman.workouttracker.entity.ExerciseDescription;
 
 @Repository
 public interface ExerciseRepo extends JpaRepository<ExerciseDescription, Integer>{
-	public List<ExerciseDescription> getAllExerciseDescription();
+
+	List<ExerciseDescription> findByNameContaining(String name);
+	
 	
 }
