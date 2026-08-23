@@ -1,5 +1,7 @@
 package com.icyhitman.workouttracker.dto;
 
+
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -11,10 +13,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ExerciseRequest {
-	int id ;
+	Integer id ;
 	String name;
-	int sets;
-	String reps;
+	ExerciseSetRequest[] sets;
 	@Override
 	public String toString() {
 		return "ExerciseDTO [name=" + name + "]";

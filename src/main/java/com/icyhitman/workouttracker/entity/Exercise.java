@@ -27,8 +27,8 @@ public class Exercise {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
-	private int sets;
-	private String reps;
+	@OneToMany(mappedBy = "exercise" ,cascade = CascadeType.ALL, orphanRemoval = true)
+	private ExerciseSet[] sets;
 	@Column(nullable = false)
 	private String name;
 	

@@ -26,12 +26,11 @@ public class WorkoutController {
 	 
 	 @PostMapping
 	 public WorkoutRequest createWorkout(@RequestBody WorkoutRequest workout) {		 
-		 workoutService.createWorkout(workout);
-		 return workout;
+		 return workoutService.createWorkout(workout);
 	 }
 	 
 	 @DeleteMapping
-	 public Boolean deleteWorkout(@RequestBody String workoutName) {
-		 return workoutService.deleteWorkout(workoutName);
+	 public Boolean deleteWorkout(@RequestBody String workoutId) {
+		 return workoutService.deleteWorkout(workoutId);
 	 }
 }
