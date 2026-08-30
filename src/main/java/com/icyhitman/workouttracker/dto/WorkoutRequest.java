@@ -13,7 +13,7 @@ import lombok.Setter;
 public class WorkoutRequest {
 	
 	String name;
-	Integer id;
+	long id;
 	List<ExerciseRequest> exercises;
 	@Override
 	public String toString() {

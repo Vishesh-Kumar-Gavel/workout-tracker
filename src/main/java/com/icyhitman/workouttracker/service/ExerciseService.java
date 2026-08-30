@@ -26,7 +26,7 @@ public class ExerciseService {
 		List<ExerciseRequest> erList = new ArrayList<>();
 		for(ExerciseDescription ed : edList){
 			ExerciseRequest er = new ExerciseRequest();  
-			er.setId(ed.getId());
+			er.setId((long)ed.getId());
 			er.setName(ed.getName());
 			erList.add(er);
 		}

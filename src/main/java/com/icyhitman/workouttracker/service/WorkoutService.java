@@ -38,7 +38,7 @@ public class WorkoutService {
 			}
 		}
 		
-		Workout savedWorkout = workoutRepository.save(workout);
+		workoutRepository.save(workout);
 		return new WorkoutRequest();
 	
 	}
@@ -52,7 +52,15 @@ public class WorkoutService {
 			workoutRequest.setId(w.getId());
 			for(Exercise e : w.getExercises()) {
 				ExerciseRequest e1 = new ExerciseRequest();
-				//TODO
+				e1.setId(e.getId());
+				e1.setName(e.getName());
+				ExerciseSetRequest [] sets = new ExerciseSetRequest[e.getSets().length];
+				for(int i = 0;i<e.getSets().length;i++) {
+					sets[i] = new ExerciseSetRequest();
+					sets[i].setReps(e.getSets()[i].getReps());
+					sets[i].setWeight(e.getSets()[i].getWeight());
+					
+				}
 				workoutRequestExercises.add(e1);
 			}
 			workoutRequest.setExercises(workoutRequestExercises);

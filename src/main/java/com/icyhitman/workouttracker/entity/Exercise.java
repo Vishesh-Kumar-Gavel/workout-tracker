@@ -1,7 +1,6 @@
 package com.icyhitman.workouttracker.entity;
 
-import java.util.ArrayList;
-import java.util.List;
+
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;

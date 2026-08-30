@@ -3,7 +3,7 @@ package com.icyhitman.workouttracker.dto;
 
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -13,7 +13,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ExerciseRequest {
-	Integer id ;
+	Long id ;
 	String name;
 	ExerciseSetRequest[] sets;
 	@Override
