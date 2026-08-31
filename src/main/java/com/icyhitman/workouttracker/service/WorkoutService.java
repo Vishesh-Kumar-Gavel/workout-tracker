@@ -31,6 +31,7 @@ public class WorkoutService {
 				for(int i=0;i< exercise.getSets().length;i++) {
 					setList[i] = new ExerciseSet();
 					setList[i].setReps(exercise.getSets()[i].getReps());
+					setList[i].setWeight(exercise.getSets()[i].getWeight());
 					setList[i].setExercise(ex);
 				}
 				ex.setSets(setList);
