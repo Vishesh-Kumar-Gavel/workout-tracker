@@ -43,6 +43,31 @@ public class WorkoutService {
 		return new WorkoutRequest();
 	
 	}
+	public WorkoutRequest find(String workoutId) {
+		Workout w= workoutRepository.findById(Integer.parseInt(workoutId));
+		List<ExerciseRequest> workoutRequestExercises = new ArrayList<>();
+		new WorkoutRequest().setName(w.getName());
+		new WorkoutRequest().setId(w.getId());
+		for(Exercise e : w.getExercises()) {
+			ExerciseRequest e1 = new ExerciseRequest();
+			e1.setId(e.getId());
+			e1.setName(e.getName());
+			ExerciseSetRequest [] sets = new ExerciseSetRequest[e.getSets().length];
+			for(int i = 0;i<e.getSets().length;i++) {
+				sets[i] = new ExerciseSetRequest();
+				sets[i].setReps(e.getSets()[i].getReps());
+				sets[i].setWeight(e.getSets()[i].getWeight());
+				
+			}
+			e1.setSets(sets);
+			workoutRequestExercises.add(e1);
+		}
+		WorkoutRequest res = new WorkoutRequest();
+		res.setName(w.getName());
+		res.setExercises(workoutRequestExercises);
+		res.setId(w.getId());
+		return res;
+	}
 	public List<WorkoutRequest> findAll(){
 		List<Workout> workouts = workoutRepository.findAll();
 		List<WorkoutRequest> workoutRequests = new ArrayList<>();

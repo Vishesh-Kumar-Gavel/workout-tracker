@@ -12,3 +12,5 @@ public interface WorkoutRepository extends JpaRepository<Workout, Integer>{
 	List<Workout> findByName(String name);
 	Workout findById(int id);
 }
+
+
