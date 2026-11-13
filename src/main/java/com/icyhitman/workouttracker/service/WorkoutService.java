@@ -27,12 +27,12 @@ public class WorkoutService {
 			for(ExerciseRequest exercise : workoutRequest.getExercises()) {
 				Exercise ex =  new Exercise();
 				ex.setName(exercise.getName());
-				ExerciseSet [] setList = new ExerciseSet[exercise.getSets().length];
+				List<ExerciseSet>setList = new ArrayList<ExerciseSet>();
 				for(int i=0;i< exercise.getSets().length;i++) {
-					setList[i] = new ExerciseSet();
-					setList[i].setReps(exercise.getSets()[i].getReps());
-					setList[i].setWeight(exercise.getSets()[i].getWeight());
-					setList[i].setExercise(ex);
+					setList.add(new ExerciseSet());
+					setList.get(i).setReps(exercise.getSets()[i].getReps());
+					setList.get(i).setWeight(exercise.getSets()[i].getWeight());
+					setList.get(i).setExercise(ex);
 				}
 				ex.setSets(setList);
 				workout.addExercise(ex);
@@ -52,11 +52,11 @@ public class WorkoutService {
 			ExerciseRequest e1 = new ExerciseRequest();
 			e1.setId(e.getId());
 			e1.setName(e.getName());
-			ExerciseSetRequest [] sets = new ExerciseSetRequest[e.getSets().length];
-			for(int i = 0;i<e.getSets().length;i++) {
+			ExerciseSetRequest [] sets = new ExerciseSetRequest[e.getSets().size()];
+			for(int i = 0;i<e.getSets().size();i++) {
 				sets[i] = new ExerciseSetRequest();
-				sets[i].setReps(e.getSets()[i].getReps());
-				sets[i].setWeight(e.getSets()[i].getWeight());
+				sets[i].setReps(e.getSets().get(i).getReps());
+				sets[i].setWeight(e.getSets().get(i).getWeight());
 				
 			}
 			e1.setSets(sets);
@@ -80,11 +80,11 @@ public class WorkoutService {
 				ExerciseRequest e1 = new ExerciseRequest();
 				e1.setId(e.getId());
 				e1.setName(e.getName());
-				ExerciseSetRequest [] sets = new ExerciseSetRequest[e.getSets().length];
-				for(int i = 0;i<e.getSets().length;i++) {
+				ExerciseSetRequest [] sets = new ExerciseSetRequest[e.getSets().size()];
+				for(int i = 0;i<e.getSets().size();i++) {
 					sets[i] = new ExerciseSetRequest();
-					sets[i].setReps(e.getSets()[i].getReps());
-					sets[i].setWeight(e.getSets()[i].getWeight());
+					sets[i].setReps(e.getSets().get(i).getReps());
+					sets[i].setWeight(e.getSets().get(i).getWeight());
 					
 				}
 				workoutRequestExercises.add(e1);

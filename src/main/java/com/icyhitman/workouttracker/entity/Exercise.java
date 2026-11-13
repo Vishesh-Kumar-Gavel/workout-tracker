@@ -17,6 +17,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Entity
 @Data
 @Builder
@@ -27,7 +29,7 @@ public class Exercise {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 	@OneToMany(mappedBy = "exercise" ,cascade = CascadeType.ALL, orphanRemoval = true)
-	private ExerciseSet[] sets;
+	private List<ExerciseSet> sets;
 	@Column(nullable = false)
 	private String name;
 	
