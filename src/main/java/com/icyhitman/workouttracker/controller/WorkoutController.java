@@ -1,8 +1,11 @@
 package com.icyhitman.workouttracker.controller;
+import com.icyhitman.workouttracker.dto.WorkoutLogRequest;
+import com.icyhitman.workouttracker.dto.WorkoutLogResponse;
 import com.icyhitman.workouttracker.dto.WorkoutRequest;
 
 import java.util.List;
 
+import com.icyhitman.workouttracker.service.WorkoutLogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +22,10 @@ import com.icyhitman.workouttracker.service.WorkoutService;
 public class WorkoutController {
 	 @Autowired
 	 private WorkoutService workoutService;
-	 
+
+	 @Autowired
+	 private WorkoutLogService workoutLogService;
+
 	 @GetMapping
 	 public List<WorkoutRequest> findAll(){
 		 return workoutService.findAll();
@@ -33,7 +39,11 @@ public class WorkoutController {
 	 public WorkoutRequest createWorkout(@RequestBody WorkoutRequest workout) {		 
 		 return workoutService.createWorkout(workout);
 	 }
-	 
+	 @PostMapping("/log")
+	 public WorkoutLogResponse logWorkout(@RequestBody WorkoutLogRequest workoutLog){
+
+		 return workoutLogService.logWorkout(workoutLog);
+	 }
 	 @DeleteMapping
 	 public Boolean deleteWorkout(@RequestBody String workoutId) {
 		 return workoutService.deleteWorkout(workoutId);
