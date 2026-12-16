@@ -1,4 +1,12 @@
-import static org.junit.jupiter.api.Assertions.*;
-class WorkoutTrackerApplicationTest {
-  
+package com.icyhitman.workouttracker;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class WorkoutTrackerApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
 }

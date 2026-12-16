@@ -6,6 +6,8 @@ import com.icyhitman.workouttracker.repository.WorkoutLogRepo;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+
 @Service
 public class WorkoutLogService {
 
@@ -17,8 +19,13 @@ public class WorkoutLogService {
 
     public WorkoutLogResponse logWorkout(WorkoutLogRequest workoutLogRequest){
         WorkoutLog workoutLog = new WorkoutLog();
-        workoutLog.setStartTime(workoutLogRequest.getStartTime());
-        workoutLog.setEndTime(workoutLogRequest.getEndTime());
+        Instant startTime = workoutLogRequest.getStartTime();
+        Instant endTime = workoutLogRequest.getEndTime();
+        if(endTime.isBefore(startTime) || endTime.equals(startTime)){
+            throw new IllegalArgumentException("End time must be after start time");
+        }
+        workoutLog.setStartTime(startTime);
+        workoutLog.setEndTime(endTime);
 
         //setting workout object
         WorkoutInstance workoutInstance = new WorkoutInstance();
