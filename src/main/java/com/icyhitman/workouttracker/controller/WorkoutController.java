@@ -44,6 +44,11 @@ public class WorkoutController {
 
 		 return workoutLogService.logWorkout(workoutLog);
 	 }
+	 @GetMapping("/log")
+	 public List<WorkoutLogResponse> getWorkout(){
+		 return workoutLogService.getAllWorkouts();
+	 }
+
 	 @DeleteMapping
 	 public Boolean deleteWorkout(@RequestBody String workoutId) {
 		 return workoutService.deleteWorkout(workoutId);

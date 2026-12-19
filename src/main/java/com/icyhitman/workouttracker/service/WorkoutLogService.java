@@ -5,8 +5,11 @@ import com.icyhitman.workouttracker.entity.*;
 import com.icyhitman.workouttracker.repository.WorkoutLogRepo;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class WorkoutLogService {
@@ -37,10 +40,7 @@ public class WorkoutLogService {
         workoutLog.setWorkoutInstance(workoutInstance);
 
         WorkoutLog savedWorkoutlog = workoutLogRepo.save(workoutLog);
-        return new WorkoutLogResponse(
-                savedWorkoutlog.getId(),
-                savedWorkoutlog.getWorkoutInstance().getName()
-        );
+        return toWorkoutLogResponse(savedWorkoutlog);
     }
 
     private static @NonNull ExerciseInstance createExerciseInstance(ExerciseRequest exerciseRequest) {
@@ -55,5 +55,51 @@ public class WorkoutLogService {
             exerciseInstance.addSet(setInstance);
         }
         return exerciseInstance;
+    }
+
+    @Transactional(readOnly = true)
+    public List<WorkoutLogResponse> getAllWorkouts() {
+        List<WorkoutLog> workouts = workoutLogRepo.findAll();
+        ArrayList<WorkoutLogResponse> response = new ArrayList<>();
+        for (WorkoutLog workoutLog : workouts) {
+            response.add(toWorkoutLogResponse(workoutLog));
+        }
+        return response;
+    }
+
+    private static WorkoutLogResponse toWorkoutLogResponse(WorkoutLog workoutLog) {
+        List<ExerciseLogResponse> exercises = new ArrayList<>();
+        List<ExerciseInstance> exerciseInstances =
+                workoutLog.getWorkoutInstance().getExerciseInstances();
+        if (exerciseInstances != null) {
+            for (ExerciseInstance exerciseInstance : exerciseInstances) {
+                List<SetLogResponse> sets = new ArrayList<>();
+                List<SetInstance> setInstances = exerciseInstance.getSetInstances();
+                if (setInstances != null) {
+                    for (SetInstance setInstance : setInstances) {
+                        SetLogResponse setResponse = new SetLogResponse();
+                        setResponse.setId(setInstance.getId());
+                        setResponse.setSetOrder(setInstance.getSetOrderNo());
+                        setResponse.setWeight(setInstance.getWeight());
+                        setResponse.setReps(setInstance.getReps());
+                        sets.add(setResponse);
+                    }
+                }
+
+                ExerciseLogResponse exerciseResponse = new ExerciseLogResponse();
+                exerciseResponse.setId(exerciseInstance.getId());
+                exerciseResponse.setName(exerciseInstance.getName());
+                exerciseResponse.setSetLogResponseList(sets);
+                exercises.add(exerciseResponse);
+            }
+        }
+
+        return new WorkoutLogResponse(
+                workoutLog.getId(),
+                workoutLog.getWorkoutInstance().getName(),
+                workoutLog.getStartTime(),
+                workoutLog.getEndTime(),
+                exercises
+        );
     }
 }
